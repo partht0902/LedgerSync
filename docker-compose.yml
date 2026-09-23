@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: ledgersync-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ledgersync
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ledgersync"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: ledgersync-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: ledgersync-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  airflow:
+    image: apache/airflow:2.8.1-python3.10
+    container_name: ledgersync-airflow
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/airflow/airflow.db
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - .:/opt/airflow/ledgersync
+    ports:
+      - "8080:8080"
+    command: standalone
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ledgersync-ui
+    command: streamlit run src/ui/app.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@host.docker.internal:5432/ledgersync
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  reconciliation-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ledgersync-worker
+    command: python -m src.worker.reconciliation_worker
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@host.docker.internal:5432/ledgersync
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  deadline-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ledgersync-deadline-worker
+    command: python -m src.worker.deadline_worker
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@host.docker.internal:5432/ledgersync
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+

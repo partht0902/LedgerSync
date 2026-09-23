@@ -1,0 +1,35 @@
+# Local credentials; retain the documented example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and JavaScript generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.coverage
+htmlcov/
+
+# Local financial records, infrastructure and generated exports
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+data/
+pg_data/
+pg_dist/
+pg_bin*.zip
+airflow/logs/
+airflow/airflow.db*
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
