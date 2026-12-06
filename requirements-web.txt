@@ -1,2 +1,0 @@
-# Live PostgreSQL connection only. Preview needs no pip packages.
-psycopg[binary]==3.3.5

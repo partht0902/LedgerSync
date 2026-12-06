@@ -1,35 +1,51 @@
-# Local credentials; retain the documented example
+# Environment & Secrets
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.crt
+*.p12
+*.pfx
 
-# Python and JavaScript generated files
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.venv/
-venv/
-node_modules/
-.coverage
-htmlcov/
-
-# Local financial records, infrastructure and generated exports
-*.db
-*.db-*
-*.sqlite
-*.sqlite3
-*.log
-data/
+# Local PostgreSQL Runtime, Data & Logs
 pg_data/
 pg_dist/
-pg_bin*.zip
-airflow/logs/
-airflow/airflow.db*
+pg_bin.zip
+pg_bin_v2.zip
+postgres.log
+*.log
+*.sql.gz
+*.dump
+*.bak
 
-# Local editor / OS files
+# Runtime Data, Checkpoints & Local DBs
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python Virtual Environments & Caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# IDE & OS Files
+.vscode/
+.idea/
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/

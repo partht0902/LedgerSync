@@ -1,12 +1,10 @@
-# LedgerSync v2.0 Dependencies
-pydantic>=2.8.0
-psycopg[binary]>=3.2.0
-psycopg2-binary>=2.9.9
-sqlalchemy>=2.0.30
-kafka-python-ng>=2.2.2
-pyspark>=3.5.1
-streamlit>=1.38.0
-pandas>=2.2.0
-pyarrow>=17.0.0
-pytest>=8.2.0
-pytest-asyncio>=0.23.0
+# LedgerSync v2.0 Dependencies (Pinned to verified versions)
+pydantic==2.13.4
+psycopg[binary]==3.3.5
+kafka-python-ng==2.2.3
+pyspark==4.2.0
+streamlit==1.68.0
+pillow==13.0.0
+pandas==3.0.5
+pyarrow==25.0.1
+pytest==9.1.1

@@ -1,16 +1,8 @@
-# Orbit 05 — current UI
-
-Run `python launch_ui.py` and open http://localhost:8520. See [INSTALL_UI.md](INSTALL_UI.md) for preview and live database setup. Look for ORBIT / 05: the SCS-inspired dark workspace with an animated abstract orbit. This is the dedicated frontend; older Streamlit instructions below are historical.
-
----
-
-> **UI redesign:** Start with [INSTALL_UI.md](INSTALL_UI.md). Current UI behavior and verification are recorded in DEC-021 and the top of context.md.
-
 # ⚡ LedgerSync v2.0 - Near-Real-Time Payment Reconciliation Platform
 
 > **Status**: Production-grade Spec v2.0 Implementation  
 > **Core Stack**: Python 3.11+, PySpark, Apache Kafka, PostgreSQL 17, Apache Airflow, Streamlit, PyArrow/Parquet  
-> **Authoritative Documentation**: [decisionl.md](file:///C:/Users/Parth/.gemini/antigravity-ide/scratch/ledgersync/decisionl.md) | [context.md](file:///C:/Users/Parth/.gemini/antigravity-ide/scratch/ledgersync/context.md) | [flow.md](file:///C:/Users/Parth/.gemini/antigravity-ide/scratch/ledgersync/flow.md) | [AGENTS.md](file:///C:/Users/Parth/.gemini/antigravity-ide/scratch/ledgersync/AGENTS.md)
+> **Authoritative Documentation**: [decisionl.md](decisionl.md) | [context.md](context.md) | [flow.md](flow.md) | [AGENTS.md](AGENTS.md)
 
 ---
 
@@ -141,12 +133,21 @@ While both sides should agree on amount, currency, status, and time, real-world 
 
 ### 1. Installation & Environment Setup
 ```bash
-git clone https://github.com/your-username/ledgersync.git
+git clone https://github.com/<your-org-or-username>/ledgersync.git
 cd ledgersync
+
+# Configure local environment variables (edit placeholders before running)
+cp .env.example .env
 
 # Install Python dependencies
 pip install -r requirements.txt
 ```
+
+> **Required Environment Variables (`.env`)**:
+> - `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` (required by Docker Compose)
+> - `DATABASE_URL` (primary PostgreSQL connection URI for workers, Airflow, and UI)
+> - `TEST_DATABASE_URL` and `ALLOW_TEST_DB_RESET=true` (isolated test DB for `pytest`)
+> - `UI_ADMIN_TOKEN` (protects Streamlit case adjudication writes) or `ALLOW_LOCAL_UNAUTH_UI=true` (local-only dev mode)
 
 ### 2. Start Services via Docker Compose
 ```bash

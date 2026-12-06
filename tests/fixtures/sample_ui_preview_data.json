@@ -1,0 +1,113 @@
+{
+  "operation_state": [
+    {
+      "operation_key": "KAFKA_BANK:UPI:TXN-DEMO-001:PAYMENT",
+      "bank_id": "KAFKA_BANK",
+      "channel": "UPI",
+      "txn_ref": "TXN-DEMO-001",
+      "operation_id": "PAYMENT",
+      "match_status": "MATCHED",
+      "primary_reason": "Both systems reported SUCCEEDED with equal amount and currency",
+      "amount_minor": 150000,
+      "currency": "INR",
+      "first_seen_at": "2026-09-07T18:24:40+00:00",
+      "pending_since": "2026-09-07T18:24:40+00:00",
+      "due_at": "2026-09-07T18:26:40+00:00",
+      "current_revision": 3,
+      "updated_at": "2026-09-07T18:27:17+00:00"
+    },
+    {
+      "operation_key": "KAFKA_BANK:UPI:TXN-DEMO-002:PAYMENT",
+      "bank_id": "KAFKA_BANK",
+      "channel": "UPI",
+      "txn_ref": "TXN-DEMO-002",
+      "operation_id": "PAYMENT",
+      "match_status": "PENDING_COUNTERPART",
+      "primary_reason": "Initial ledger event received; awaiting gateway counterpart event within SLA window",
+      "amount_minor": 250000,
+      "currency": "INR",
+      "first_seen_at": "2026-09-07T18:25:00+00:00",
+      "pending_since": "2026-09-07T18:25:00+00:00",
+      "due_at": "2026-09-07T18:27:00+00:00",
+      "current_revision": 1,
+      "updated_at": "2026-09-07T18:25:00+00:00"
+    },
+    {
+      "operation_key": "KAFKA_BANK:UPI:TXN-DEMO-003:PAYMENT",
+      "bank_id": "KAFKA_BANK",
+      "channel": "UPI",
+      "txn_ref": "TXN-DEMO-003",
+      "operation_id": "PAYMENT",
+      "match_status": "MISSING_GATEWAY_BREAK",
+      "primary_reason": "Missing Gateway counterpart event past SLA window",
+      "amount_minor": 350000,
+      "currency": "INR",
+      "first_seen_at": "2026-09-07T18:20:00+00:00",
+      "pending_since": "2026-09-07T18:20:00+00:00",
+      "due_at": "2026-09-07T18:22:00+00:00",
+      "current_revision": 2,
+      "updated_at": "2026-09-07T18:22:15+00:00"
+    }
+  ],
+  "reconciliation_revision": [
+    {
+      "operation_key": "KAFKA_BANK:UPI:TXN-DEMO-001:PAYMENT",
+      "revision_number": 1,
+      "match_status": "PENDING_COUNTERPART",
+      "primary_reason": "Initial event received; awaiting counterpart event within SLA window",
+      "evaluated_at": "2026-09-07T18:24:40+00:00",
+      "input_fingerprint": "8572d78b73f77cb10000000000000000",
+      "rules_hash": "v2.0_default"
+    },
+    {
+      "operation_key": "KAFKA_BANK:UPI:TXN-DEMO-001:PAYMENT",
+      "revision_number": 2,
+      "match_status": "MISSING_GATEWAY_BREAK",
+      "primary_reason": "Missing Gateway counterpart past SLA window",
+      "evaluated_at": "2026-09-07T18:26:40+00:00",
+      "input_fingerprint": "e8bb66abe18a7e3f0000000000000000",
+      "rules_hash": "v2.0_default"
+    },
+    {
+      "operation_key": "KAFKA_BANK:UPI:TXN-DEMO-001:PAYMENT",
+      "revision_number": 3,
+      "match_status": "MATCHED",
+      "primary_reason": "Both systems reported SUCCEEDED with equal amount and currency",
+      "evaluated_at": "2026-09-07T18:27:17+00:00",
+      "input_fingerprint": "fa9900c71a399d210000000000000000",
+      "rules_hash": "v2.0_default"
+    }
+  ],
+  "exception_case": [
+    {
+      "case_id": "0e16242d-f038-4e13-a65d-4e416aa41e61",
+      "operation_key": "KAFKA_BANK:UPI:TXN-DEMO-001:PAYMENT",
+      "break_type": "MISSING_GATEWAY",
+      "status": "RESOLVED",
+      "assignee": "Unassigned",
+      "opened_at": "2026-09-07T18:26:40+00:00",
+      "resolved_at": "2026-09-07T18:27:17+00:00"
+    },
+    {
+      "case_id": "7738d346-fd19-402b-9e0e-19c2fb6a1ea0",
+      "operation_key": "KAFKA_BANK:UPI:TXN-DEMO-003:PAYMENT",
+      "break_type": "MISSING_GATEWAY",
+      "status": "OPEN",
+      "assignee": "Unassigned",
+      "opened_at": "2026-09-07T18:22:15+00:00",
+      "resolved_at": null
+    }
+  ],
+  "reconciliation_run": [
+    {
+      "run_id": "0635d5be-a297-4c30-8d1c-f0720312e4ca",
+      "run_type": "DAILY_CLOSE",
+      "business_date": "2026-09-07",
+      "status": "COMPLETED",
+      "dq_passed": true,
+      "created_at": "2026-09-07T18:35:29+00:00",
+      "completed_at": "2026-09-07T18:37:41+00:00",
+      "summary_counts_json": "{\"MATCHED\": {\"count\": 1, \"total_diff\": 0}, \"PENDING_COUNTERPART\": {\"count\": 1, \"total_diff\": 0}}"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# Git & Docs
+.git
+.gitignore
+*.md
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Local PostgreSQL Runtime, Data & Logs
+pg_data/
+pg_dist/
+pg_bin.zip
+pg_bin_v2.zip
+postgres.log
+*.log
+*.dump
+*.bak
+
+# Runtime Data & Local DBs
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python Virtual Environments & Caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
