@@ -199,8 +199,4 @@ Open **http://localhost:8501** in your browser to view the interactive investiga
 
 ---
 
-## 8. Interview & Demo Talking Points
 
-> *"LedgerSync compares bank internal ledger postings against payment gateway callbacks in near-real-time. Rather than relying on stream-stream outer joins in Spark which lose late data past watermarks, I designed Postgres as the authoritative operational store using pessimistic row locking and pure state reduction.*  
->  
-> *I separated delivery identity from event identity and business versioning, ensuring network retries cause zero duplicate financial effects. Deadline workers monitor pending SLAs even during idle traffic, while transactional outboxes export durable Parquet manifests to S3. The platform includes full reversal matching, Airflow daily close snapshots with Great Expectations quality gates, and a Streamlit timeline investigation UI."*
